@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.15)
 set(PICO_BOARD pico)
 set(PICO_PLATFROM rp2040)
 include(pico_sdk_import.cmake)
-project(131-hello-usb)
+project(131_hello_usb)
 pico_sdk_init()
 
 add_executable(${PROJECT_NAME}
