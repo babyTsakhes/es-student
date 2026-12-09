@@ -8,6 +8,12 @@ const uint BUTTON_PIN = 15;
 
 const uint DEBOUNCE_MS = 20;
 
+bool get_debounce(uint pin){
+    bool state = gpio_get(pin);
+    sleep_ms(DEBOUNCE_MS);
+    return state && gpio_get(pin);
+}
+
 int main(){
     gpio_init(LED_PIN);
     gpio_set_dir(LED_PIN, GPIO_OUT); // так как сюда подрубаем светодиод, это выход
@@ -23,7 +29,7 @@ int main(){
 
     bool current = true;
     while(1){
-        current = gpio_get(BUTTON_PIN);
+        current = get_debounce(BUTTON_PIN);
 
         if(previous == true && current == false ) // false- кнопка нажата
         {
