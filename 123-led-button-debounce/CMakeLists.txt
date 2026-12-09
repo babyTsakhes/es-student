@@ -6,7 +6,7 @@ project(123_led_button_debounce)
 pico_sdk_init()
 
 add_executable(${PROJECT_NAME}
-    ${CMAKE_CURRENT_SOURCE_DIR}/main.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/main2.c
 )
 
 target_link_libraries(${PROJECT_NAME}
